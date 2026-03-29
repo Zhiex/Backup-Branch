@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Mindset | Learn • Create • Secure</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap');
+
+        body { 
+            font-family: 'Inter', system-ui, sans-serif; 
+        }
+        h1, h2, h3 { 
+            font-family: 'Space Grotesk', sans-serif; 
+        }
+
+        .roadmap-step {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .roadmap-step:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(40 28 89 / 0.15);
+        }
+
+        .premium-card {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .premium-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgb(155 15 6 / 0.1);
+        }
+        .premium-card::after {
+            content: "PREMIUM";
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: #9B0F06;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 9999px;
+        }
+
+        .coming-soon-badge {
+            animation: pulse-slow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.75; }
+        }
+
+        /* Facebook Modal Animation */
+        .facebook-modal {
+            animation: modalFadeIn 0.3s ease forwards;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-[#FFF4EA] text-gray-900">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white shadow-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-5 py-4 flex items-center justify-between">
+            <div onclick="goToHome()" class="flex items-center gap-3 cursor-pointer hover:opacity-90 transition">
+                <img src="CM.png" alt="Creative Mindset Logo" class="h-9 md:h-10 w-auto">
+                <span class="text-[#281C59] font-semibold text-xl tracking-tight">Creative Mindset</span>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 text-[#281C59] text-sm font-medium">
+                <a href="#home" onclick="goToHome(); return false;" class="hover:text-[#9B0F06] transition">Home</a>
+                <a href="#roadmap" class="hover:text-[#9B0F06] transition">Roadmap</a>
+                <a href="#resources" class="hover:text-[#9B0F06] transition">Resources</a>
+                <a href="#waitlist" class="hover:text-[#9B0F06] transition">Join</a>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <!-- Single Facebook Icon -->
+                <button onclick="showFacebookModal()" 
+                        class="text-[#281C59] hover:text-[#1877F2] transition text-2xl" title="Contact us on Facebook">
+                    <i class="fab fa-facebook"></i>
+                </button>
+
+                <!-- Email -->
+                <a href="mailto:sectionclass3@gmail.com" 
+                   class="text-[#281C59] hover:text-[#9B0F06] transition text-2xl" title="Email Us">
+                    <i class="fas fa-envelope"></i>
+                </a>
+
+                <button onclick="scrollToSection('waitlist')" 
+                        class="bg-[#9B0F06] hover:bg-[#8A0D05] text-white px-6 py-3 rounded-2xl font-semibold text-sm md:text-base transition">
+                    Join Waitlist
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Facebook Pages Modal -->
+    <div id="facebookModal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[200]">
+        <div class="facebook-modal bg-white rounded-3xl max-w-md w-full mx-4 overflow-hidden">
+            <div class="px-8 py-6 border-b">
+                <h3 class="text-xl font-semibold text-[#281C59]">Choose Facebook Page</h3>
+                <p class="text-gray-600 text-sm mt-1">Which page would you like to contact?</p>
+            </div>
+            <div class="p-6 space-y-3">
+                <!-- Page 1 -->
+                <a href="https://www.facebook.com/profile.php?id=61577729136380" target="_blank" rel="noopener noreferrer"
+                   class="flex items-center gap-4 p-5 hover:bg-gray-50 rounded-2xl transition group">
+                    <i class="fab fa-facebook text-4xl text-[#1877F2]"></i>
+                    <div>
+                        <p class="font-medium text-[#281C59]">Creative Mindset Main</p>
+                        <p class="text-sm text-gray-500">Official Updates & Announcements</p>
+                    </div>
+                </a>
+
+                <!-- Page 2 -->
+                <a href="https://www.facebook.com/profile.php?id=61577729136380" target="_blank" rel="noopener noreferrer"
+                   class="flex items-center gap-4 p-5 hover:bg-gray-50 rounded-2xl transition group">
+                    <i class="fab fa-facebook text-4xl text-[#1877F2]"></i>
+                    <div>
+                        <p class="font-medium text-[#281C59]">Self Reflection Stick Girl</p>
+                        <p class="text-sm text-gray-500">Discussions & Learner Group</p>
+                        <!-- Page 3 -->
+<a href="https://www.facebook.com/YOUR_THIRD_PAGE_LINK" target="_blank" rel="noopener noreferrer"
+   class="flex items-center gap-4 p-5 hover:bg-gray-50 rounded-2xl transition group">
+    <i class="fab fa-facebook text-4xl text-[#1877F2]"></i>
+    <div>
+        <p class="font-medium text-[#281C59]">Your Third Page Name</p>
+        <p class="text-sm text-gray-500">Short description</p>
+    </div>
+</a>
+                    </div>
+                </a>
+            </div>
+            <div class="px-6 py-5 border-t bg-gray-50 flex justify-end">
+                <button onclick="closeFacebookModal()" 
+                        class="px-8 py-3 text-gray-600 hover:bg-gray-100 rounded-2xl font-medium transition">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="bg-[#281C59] text-white min-h-screen flex items-center py-16 md:py-0">
+        <div class="max-w-7xl mx-auto px-5 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8 text-center md:text-left">
+                <div class="inline-flex items-center gap-2 bg-white/10 px-5 py-2.5 rounded-3xl text-sm">
+                    <span class="w-2 h-2 bg-[#9B0F06] rounded-full animate-pulse"></span>
+                    2026 TECH BLUEPRINT
+                </div>
+
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight tracking-tighter">
+                    The Tech Blueprint 2026:<br>
+                    <span class="text-[#FFF4EA]">From Zero to Secure Developer</span>
+                </h1>
+
+                <p class="text-lg md:text-xl text-white/80 max-w-md mx-auto md:mx-0">
+                    Master fundamentals, automation, and security.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <button onclick="scrollToSection('roadmap')" 
+                            class="bg-[#9B0F06] hover:bg-[#8A0D05] text-white px-8 py-4 rounded-3xl font-semibold flex items-center justify-center gap-3">
+                        Preview Roadmap
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button onclick="scrollToSection('waitlist')" 
+                            class="border-2 border-white/70 hover:border-white px-8 py-4 rounded-3xl font-medium">
+                        Join Community
+                    </button>
+                </div>
+            </div>
+
+            <div class="relative flex justify-center mt-10 md:mt-0">
+                <div class="w-full max-w-[280px] md:max-w-[340px]">
+                    <div class="bg-white/10 backdrop-blur-xl p-6 rounded-3xl border border-white/20">
+                        <img src="Self Ref.png" alt="Stick Girl wearing Hijab" class="mx-auto rounded-2xl shadow-lg w-full">
+                        <div class="text-center mt-6">
+                            <h3 class="text-[#FFF4EA] font-medium">The Beginner</h3>
+
+                        </div>
+                    </div>
+
+                    <div class="absolute -bottom-8 -right-6 md:-right-12 bg-white rounded-3xl p-5 shadow-2xl border border-[#9B0F06]/30 w-40 md:w-48">
+                        <img src="TCLP.png" alt="The Specialist" class="mx-auto rounded-xl w-full">
+                        <p class="text-center text-[#281C59] font-semibold text-sm mt-3">The Specialist</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section id="roadmap" class="py-20 bg-[#FFF4EA]">
+        <div class="max-w-7xl mx-auto px-5">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-[#281C59]">30-Day Tech Roadmap</h2>
+                <p class="text-gray-600 mt-3">Tap any card to explore the details</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="roadmapGrid"></div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <!-- Resources Section -->
+<section id="resources" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-5">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-[#281C59]">Resources Library</h2>
+            <p class="text-gray-600 mt-3">Free and Premium learning materials</p>
+        </div>
+
+        <!-- Free Resources -->
+        <div class="mb-16">
+            <h3 class="text-2xl font-semibold text-[#281C59] mb-8 flex items-center gap-3">
+                <span class="text-green-600">●</span> Free Resources
+            </h3>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- 1. 30-Day Tech Roadmap PDF - Active -->
+                <div class="bg-white border border-gray-200 rounded-3xl p-8 hover:border-[#9B0F06] transition-all">
+                    <h3 class="font-semibold text-2xl text-[#281C59]">30-Day Tech Roadmap PDF</h3>
+                    <p class="text-gray-600 my-6">Complete step-by-step guide from zero to secure developer.</p>
+                    <a href="downloads/30-day-tech-roadmap.pdf" download 
+                       class="block w-full py-4 bg-[#281C59] text-white text-center rounded-2xl font-medium hover:bg-[#1f1642] transition">
+                        Download PDF
+                    </a>
+                </div>
+
+                <!-- 2. Python Automation Script - Coming Soon -->
+                <div class="bg-white border border-gray-200 rounded-3xl p-8 opacity-75">
+                    <h3 class="font-semibold text-2xl text-[#281C59]">Python Automation Script</h3>
+                    <p class="text-gray-600 my-6">Ready-to-use scripts to automate your daily tasks.</p>
+                    <div class="coming-soon-badge mt-8 py-4 text-center bg-amber-50 text-amber-700 rounded-2xl font-medium text-sm tracking-wider animate-pulse-slow">
+                        COMING SOON
+                    </div>
+                </div>
+
+                <!-- 3. Web Security Checklist - Coming Soon -->
+                <div class="bg-white border border-gray-200 rounded-3xl p-8 opacity-75">
+                    <h3 class="font-semibold text-2xl text-[#281C59]">Web Security Checklist</h3>
+                    <p class="text-gray-600 my-6">Essential security practices every developer must know.</p>
+                    <div class="coming-soon-badge mt-8 py-4 text-center bg-amber-50 text-amber-700 rounded-2xl font-medium text-sm tracking-wider animate-pulse-slow">
+                        COMING SOON
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Premium E-books & Courses -->
+        <div>
+            <h3 class="text-2xl font-semibold text-[#281C59] mb-8 flex items-center gap-3">
+                <span class="text-[#9B0F06]">★</span> E-books & Premium Courses COMING SOON
+            </h3>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <div class="premium-card bg-white border border-gray-200 rounded-3xl p-8 opacity-75">
+                    <h3 class="font-semibold text-2xl text-[#281C59]">Graphic Design Mastery</h3>
+                    <p class="text-gray-600 my-6">Complete e-book with Canva, color theory, typography, and practical projects.</p>
+                    <div class="mt-6 flex items-baseline gap-2">
+                        <span class="text-3xl font-bold text-[#9B0F06]">₱499</span>
+                        <span class="text-gray-400 line-through">₱799</span>
+                    </div>
+                    <div class="coming-soon-badge mt-8 py-4 text-center bg-amber-50 text-amber-700 rounded-2xl font-medium text-sm tracking-wider animate-pulse-slow">
+                        COMING SOON
+                    </div>
+                </div>
+
+                <div class="premium-card bg-white border border-gray-200 rounded-3xl p-8 opacity-75">
+                    <h3 class="font-semibold text-2xl text-[#281C59]">Accounting Basics for Beginners</h3>
+                    <p class="text-gray-600 my-6">Easy-to-understand guide on bookkeeping and financial statements.</p>
+                    <div class="mt-6 flex items-baseline gap-2">
+                        <span class="text-3xl font-bold text-[#9B0F06]">₱599</span>
+                        <span class="text-gray-400 line-through">₱899</span>
+                    </div>
+                    <div class="coming-soon-badge mt-8 py-4 text-center bg-amber-50 text-amber-700 rounded-2xl font-medium text-sm tracking-wider animate-pulse-slow">
+                        COMING SOON
+                    </div>
+                </div>
+
+                <div class="premium-card bg-white border border-gray-200 rounded-3xl p-8 opacity-75">
+                    <h3 class="font-semibold text-2xl text-[#281C59]">Business Management Fundamentals</h3>
+                    <p class="text-gray-600 my-6">Leadership, operations, marketing, and small business essentials.</p>
+                    <div class="mt-6 flex items-baseline gap-2">
+                        <span class="text-3xl font-bold text-[#9B0F06]">₱549</span>
+                        <span class="text-gray-400 line-through">₱849</span>
+                    </div>
+                    <div class="coming-soon-badge mt-8 py-4 text-center bg-amber-50 text-amber-700 rounded-2xl font-medium text-sm tracking-wider animate-pulse-slow">
+                        COMING SOON
+                    </div>
+                </div>
+
+                <div class="premium-card bg-white border border-gray-200 rounded-3xl p-8 opacity-75">
+                    <h3 class="font-semibold text-2xl text-[#281C59]">Networking Essentials</h3>
+                    <p class="text-gray-600 my-6">Computer networks, protocols, CCNA fundamentals, and basic security.</p>
+                    <div class="mt-6 flex items-baseline gap-2">
+                        <span class="text-3xl font-bold text-[#9B0F06]">₱649</span>
+                        <span class="text-gray-400 line-through">₱999</span>
+                    </div>
+                    <div class="coming-soon-badge mt-8 py-4 text-center bg-amber-50 text-amber-700 rounded-2xl font-medium text-sm tracking-wider animate-pulse-slow">
+                        COMING SOON
+                    </div>
+                </div>
+
+            </div>
+            
+            <p class="text-center text-sm text-gray-500 mt-12">
+                Premium E-books and Courses will be available soon. 
+                Join the waitlist to get notified and receive early bird discounts!
+            </p>
+        </div>
+    </div>
+</section>
+
+    <!-- Waitlist with Skill Assessment -->
+    <section id="waitlist" class="py-20 bg-[#281C59] text-white">
+        <div class="max-w-2xl mx-auto px-5">
+            <div class="text-center mb-10">
+                <h2 class="text-4xl font-bold">Join the Creative Mindset Community</h2>
+                <p class="mt-4 text-white/80">Tell us about yourself + quick skill assessment</p>
+            </div>
+
+            <form id="waitlistForm" data-netlify="true" name="master-waitlist" method="POST" class="space-y-8">
+                <input type="hidden" name="form-name" value="master-waitlist">
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm mb-2 text-white/80">Full Name</label>
+                        <input type="text" name="name" placeholder="Full Name" required 
+                               class="w-full px-6 py-5 bg-white/10 border border-white/30 rounded-3xl focus:border-[#9B0F06] text-white placeholder-white/60">
+                    </div>
+                    <div>
+                        <label class="block text-sm mb-2 text-white/80">Email Address</label>
+                        <input type="email" name="email" placeholder="Email Address" required 
+                               class="w-full px-6 py-5 bg-white/10 border border-white/30 rounded-3xl focus:border-[#9B0F06] text-white placeholder-white/60">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm mb-2 text-white/80">Preferred Language</label>
+                    <select name="language-preference" class="w-full px-6 py-5 bg-white/10 border border-white/30 rounded-3xl focus:border-[#9B0F06] text-white">
+                        <option value="Taglish">Taglish (Tagalog-English)</option>
+                        <option value="English">Full English</option>
+                    </select>
+                </div>
+
+                <!-- Skill Assessment Quiz -->
+                <div class="bg-white/10 border border-white/20 rounded-3xl p-8">
+                    <h3 class="text-xl font-semibold mb-6 flex items-center gap-2">
+                        <span>📊</span> Quick Skill Assessment
+                    </h3>
+                    <p class="text-white/70 mb-8 text-sm">Answer 5 questions so we can know your current level</p>
+
+                    <div class="space-y-8">
+                        <div>
+                            <p class="font-medium mb-3">1. What does "HTML" stand for?</p>
+                            <div class="space-y-2">
+                                <label class="flex items-center gap-2"><input type="radio" name="q1" value="beginner" class="accent-[#9B0F06]"> HyperText Markup Language</label>
+                                <label class="flex items-center gap-2"><input type="radio" name="q1" value="intermediate" class="accent-[#9B0F06]"> High Tech Machine Language</label>
+                                <label class="flex items-center gap-2"><input type="radio" name="q1" value="advanced" class="accent-[#9B0F06]"> Home Tool Management Language</label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <p class="font-medium mb-3">2. Which of these is a programming language?</p>
+                            <div class="space-y-2">
+                                <label class="flex items-center gap-2"><input type="radio" name="q2" value="beginner" class="accent-[#9B0F06]"> HTML</label>
+                                <label class="flex items-center gap-2"><input type="radio" name="q2" value="intermediate" class="accent-[#9B0F06]"> Python</label>
+                                <label class="flex items-center gap-2"><input type="radio" name="q2" value="advanced" class="accent-[#9B0F06]"> CSS</label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <p class="font-medium mb-3">3. What is "Git" used for?</p>
+                            <div class="space-y-2">
+                                <label class="flex items-center gap-2"><input type="radio" name="q3" value="beginner" class="accent-[#9B0F06]"> Version control</label>
+                                <label class="flex items-center gap-2"><input type="radio" name="q3" value="intermediate" class="accent-[#9B0F06]"> Graphic design</label>
+                                <label class="flex items-center gap-2"><input type="radio" name="q3" value="advanced" class="accent-[#9B0F06]"> Database management</label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <p class="font-medium mb-3">4. What is "CSS"?</p>
+                            <div class="space-y-2">
+                                <label class="flex items-center gap-2"><input type="radio" name="q4" value="beginner" class="accent-[#9B0F06]"> Style sheet language for design</label>
+                                <label class="flex items-center gap-2"><input type="radio" name="q4" value="intermediate" class="accent-[#9B0F06]"> Programming language</label>
+                                <label class="flex items-center gap-2"><input type="radio" name="q4" value="advanced" class="accent-[#9B0F06]"> Database tool</label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <p class="font-medium mb-3">5. What is a "Loop" in programming?</p>
+                            <div class="space-y-2">
+                                <label class="flex items-center gap-2"><input type="radio" name="q5" value="beginner" class="accent-[#9B0F06]"> A way to repeat code</label>
+                                <label class="flex items-center gap-2"><input type="radio" name="q5" value="intermediate" class="accent-[#9B0F06]"> A type of error</label>
+                                <label class="flex items-center gap-2"><input type="radio" name="q5" value="advanced" class="accent-[#9B0F06]"> A type of database</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="calculateLevel()" 
+                            class="w-full mt-8 py-4 bg-white text-[#281C59] font-semibold rounded-3xl hover:bg-gray-100 transition">
+                        Submit Assessment
+                    </button>
+                </div>
+
+                <input type="hidden" name="skill-level" id="skill-level-input">
+
+                <button type="submit" class="w-full py-6 bg-[#9B0F06] hover:bg-[#8A0D05] text-white font-semibold rounded-3xl text-lg transition">
+                    JOIN THE COMMUNITY
+                </button>
+            </form>
+
+            <div id="thankYouMessage" class="hidden mt-8 text-center p-8 bg-white/10 rounded-3xl">
+                <i class="fas fa-check-circle text-6xl text-[#9B0F06] mb-4"></i>
+                <h3 class="text-2xl font-medium">Thank You!</h3>
+                <p class="text-white/80">We received your information and skill assessment.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap Modal -->
+    <div id="roadmapModal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[100] p-4">
+        <div class="modal bg-white rounded-3xl max-w-lg w-full overflow-hidden">
+            <div class="px-8 py-6 border-b flex items-center justify-between bg-[#281C59] text-white">
+                <div id="modalDay" class="px-5 py-1 bg-[#9B0F06] rounded-2xl text-sm font-medium"></div>
+                <button onclick="closeModal()" class="text-3xl leading-none hover:text-[#9B0F06] transition">&times;</button>
+            </div>
+            <div class="p-8">
+                <h3 id="modalTitle" class="text-2xl font-bold text-[#281C59]"></h3>
+                <p id="modalDesc" class="mt-4 text-gray-600 leading-relaxed"></p>
+                <div class="mt-8">
+                    <h4 class="font-medium text-[#281C59] mb-4">What you'll learn:</h4>
+                    <ul id="modalSkills" class="space-y-3"></ul>
+                </div>
+            </div>
+            <div class="p-6 bg-gray-50 flex justify-end gap-4 border-t">
+                <button onclick="closeModal()" class="px-8 py-3 text-gray-600 hover:bg-gray-100 rounded-2xl font-medium transition">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-[#281C59] text-white/70 py-12">
+        <div class="max-w-7xl mx-auto px-5">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-10">
+                <div onclick="goToHome()" class="flex items-center gap-3 cursor-pointer hover:opacity-90 transition">
+                    <img src="CM.png" alt="Creative Mindset Logo" class="h-9 w-auto">
+                    <span class="text-white font-semibold text-2xl tracking-tight">Creative Mindset</span>
+                </div>
+
+                <div class="flex flex-col items-center gap-4">
+                    <p class="text-white/80 text-sm font-medium">Connect with us</p>
+                    <div class="flex gap-8 text-3xl">
+                        <button onclick="showFacebookModal()" 
+                                class="text-white hover:text-[#1877F2] transition">
+                            <i class="fab fa-facebook"></i>
+                        </button>
+                        <a href="mailto:sectionclass3@gmail.com" 
+                           class="text-white hover:text-[#9B0F06] transition">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 mt-10 pt-8 text-center text-sm">
+                <p>© 2026 Creative Mindset. Learn • Create • Secure.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const roadmapData = [
+            { day: "Day 1-7", title: "Foundation & Mindset", desc: "Build strong fundamentals and develop the right learning habits.", skills: ["HTML & CSS Basics", "Git & GitHub", "VS Code Mastery", "Growth Mindset", "Daily Learning Routine"] },
+            { day: "Day 8-14", title: "Programming Fundamentals", desc: "Learn Python from zero with practical examples.", skills: ["Python Syntax", "Variables & Data Types", "Loops & Conditionals", "Functions", "Mini Projects"] },
+            { day: "Day 15-21", title: "Automation & Scripting", desc: "Automate repetitive tasks and boost productivity.", skills: ["File Handling", "Web Scraping Basics", "Task Automation", "Basic APIs", "Building Useful Tools"] },
+            { day: "Day 22-30", title: "Security & Deployment", desc: "Learn how to secure your code and deploy projects safely.", skills: ["Web Security Basics", "HTTPS & SSL", "Basic Penetration Testing", "Project Deployment"] }
+        ];
+
+        function renderRoadmap() {
+            const container = document.getElementById('roadmapGrid');
+            container.innerHTML = '';
+            roadmapData.forEach((step, index) => {
+                const div = document.createElement('div');
+                div.className = `roadmap-step bg-white border-2 border-gray-200 p-7 rounded-3xl cursor-pointer hover:border-[#9B0F06]`;
+                div.innerHTML = `
+                    <div class="text-[#9B0F06] font-mono text-sm mb-3">${step.day}</div>
+                    <h3 class="font-semibold text-xl text-[#281C59] mb-3">${step.title}</h3>
+                    <p class="text-gray-600 text-sm line-clamp-3">${step.desc}</p>
+                    <div class="mt-6 text-xs text-[#281C59] flex items-center gap-2">
+                        <span class="w-2 h-2 bg-[#9B0F06] rounded-full"></span>
+                        Tap to explore
+                    </div>
+                `;
+                div.onclick = () => showRoadmapModal(index);
+                container.appendChild(div);
+            });
+        }
+
+        function showRoadmapModal(index) {
+            const step = roadmapData[index];
+            document.getElementById('modalDay').textContent = step.day;
+            document.getElementById('modalTitle').textContent = step.title;
+            document.getElementById('modalDesc').textContent = step.desc;
+
+            const skillsList = document.getElementById('modalSkills');
+            skillsList.innerHTML = '';
+            step.skills.forEach(skill => {
+                const li = document.createElement('li');
+                li.className = "flex items-start gap-3 text-gray-700";
+                li.innerHTML = `<span class="text-[#9B0F06] mt-1 text-lg">→</span> ${skill}`;
+                skillsList.appendChild(li);
+            });
+
+            document.getElementById('roadmapModal').classList.remove('hidden');
+            document.getElementById('roadmapModal').classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('roadmapModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function goToHome() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Facebook Modal Functions
+        function showFacebookModal() {
+            document.getElementById('facebookModal').classList.remove('hidden');
+            document.getElementById('facebookModal').classList.add('flex');
+        }
+
+        function closeFacebookModal() {
+            document.getElementById('facebookModal').classList.add('hidden');
+            document.getElementById('facebookModal').classList.remove('flex');
+        }
+
+        // Skill Assessment
+        function calculateLevel() {
+            let score = 0;
+            const q1 = document.querySelector('input[name="q1"]:checked');
+            const q2 = document.querySelector('input[name="q2"]:checked');
+            const q3 = document.querySelector('input[name="q3"]:checked');
+            const q4 = document.querySelector('input[name="q4"]:checked');
+            const q5 = document.querySelector('input[name="q5"]:checked');
+
+            if (q1 && q1.value === "beginner") score += 1;
+            if (q2 && q2.value === "intermediate") score += 2;
+            if (q3 && q3.value === "beginner") score += 1;
+            if (q4 && q4.value === "beginner") score += 1;
+            if (q5 && q5.value === "beginner") score += 1;
+
+            let level = "Beginner";
+            if (score >= 6) level = "Advanced";
+            else if (score >= 3) level = "Intermediate";
+
+            document.getElementById('skill-level-input').value = level;
+            alert(`Thank you! Your skill level is: ${level}\n\nYour assessment has been recorded.`);
+        }
+        // Form handling
+        document.getElementById('waitlistForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            this.classList.add('hidden');
+            document.getElementById('thankYouMessage').classList.remove('hidden');
+        });
+        // Close modals when clicking outside
+        document.getElementById('roadmapModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        document.getElementById('facebookModal').addEventListener('click', function(e) {
+            if (e.target === this) closeFacebookModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "Escape") {
+                closeModal();
+                closeFacebookModal();
+            }
+        });
+
+        window.onload = () => {
+            renderRoadmap();
+            console.log('%cCreative Mindset Landing Page - Single Facebook Icon with Modal ✅', 'color:#9B0F06; font-weight:bold');
+        };
+    </script>
+</body>
+</html>
