@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta -->
+    <meta name="description" content="Articles and practical insights about programming, learning mindset, automation, and web development by Dalat Monton.">
+    <meta name="keywords" content="programming articles, learn to code, beginner coding tips, python automation, web development">
+    <meta name="author" content="Dalat Monton">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Articles | Creative Mindset by Dalat Monton">
+    <meta property="og:description" content="Practical programming articles and insights for beginners.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourdomain.com/blog.html">
+    <meta property="og:image" content="https://yourdomain.com/profile.png">
+
+    <title>Articles | Creative Mindset by Dalat Monton</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://gumroad.com/js/gumroad.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+        body { font-family: 'Inter', system-ui, sans-serif; }
+        h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
+
+        .neo-card {
+            border: 5px solid #000;
+            box-shadow: 10px 10px 0 #000;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .neo-card:hover {
+            transform: translate(-5px, -5px);
+            box-shadow: 14px 14px 0 #000;
+        }
+
+        .neo-button {
+            border: 5px solid #000;
+            box-shadow: 8px 8px 0 #000;
+            transition: all 0.2s;
+        }
+        .neo-button:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 12px 12px 0 #000;
+        }
+    </style>
+</head>
+<body class="bg-[#FFF4EA] text-gray-900">
+
+    <!-- NAVIGATION -->
+    <header>
+        <nav class="sticky top-0 z-50 bg-white border-b-4 border-black shadow-[0_8px_0_#000]">
+            <div class="max-w-7xl mx-auto px-5 py-4 flex items-center justify-between">
+                <div onclick="goToHome()" class="flex items-center gap-3 cursor-pointer">
+                    <img src="CM.png" alt="Creative Mindset Logo" class="h-9 md:h-11 w-auto">
+                    <div>
+                        <span class="text-xl md:text-2xl font-bold tracking-tighter text-[#281C59]">Creative Mindset</span>
+                        <p class="text-[10px] md:text-xs text-gray-500 -mt-1">by Dalat Monton</p>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex items-center gap-8 text-[#281C59] font-medium">
+                    <a href="index.html" class="hover:text-[#9B0F06]">Home</a>
+                    <a href="blog.html" class="hover:text-[#9B0F06]">Articles</a>
+                    <a href="books.html" class="hover:text-[#9B0F06]">Books</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button onclick="showFacebookModal()" class="text-2xl md:text-3xl text-[#281C59] hover:text-[#1877F2]">
+                        <i class="fab fa-facebook"></i>
+                    </button>
+                    <a href="mailto:sectionclass3@gmail.com" class="text-2xl md:text-3xl text-[#281C59] hover:text-[#9B0F06]">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="books.html" class="neo-button bg-[#9B0F06] text-white px-5 py-2.5 md:px-8 md:py-3 text-xs md:text-sm font-semibold rounded-xl">
+                        GET E-BOOK
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-5 py-12">
+        <div class="grid lg:grid-cols-12 gap-12">
+            
+            <!-- Main Blog Content -->
+            <div class="lg:col-span-8">
+                <h1 class="text-4xl md:text-5xl font-bold text-[#281C59] tracking-tighter">Articles & Insights</h1>
+                <p class="text-lg text-gray-600 mt-3">Practical thoughts on programming, mindset, and building in public.</p>
+
+                <div class="grid md:grid-cols-2 gap-8 mt-12" id="blogGrid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Sticky E-book Sidebar -->
+            <div class="lg:col-span-4">
+                <div class="sticky top-8 neo-card bg-white p-8 rounded-3xl">
+                    <img src="profile.png" alt="E-Book Cover - From Zero to Secure Developer" 
+                         class="w-full border-5 border-black rounded-2xl">
+                    <h3 class="mt-8 text-2xl font-bold text-[#281C59]">From Zero to Secure Developer</h3>
+                    <p class="text-gray-600 mt-2">30-Day Practical Blueprint</p>
+                    
+                    <div class="mt-6">
+                        <span class="text-4xl font-bold text-[#9B0F06]">₱499</span>
+                    </div>
+
+                    <button onclick="gumroadCheckout()" 
+                            class="neo-button w-full mt-8 bg-[#9B0F06] text-white py-5 rounded-2xl font-bold text-lg">
+                        BUY ON GUMROAD
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#281C59] text-white/80 py-16 border-t-8 border-black">
+        <div class="max-w-7xl mx-auto px-5 text-center">
+            <p>© 2026 Creative Mindset by Dalat Monton • Learn • Create • Secure</p>
+        </div>
+    </footer>
+
+    <script>
+        const blogPosts = [
+            { title: "How I Learned Programming in 2025 Without Burning Out", excerpt: "The mindset shifts that helped me stay consistent.", date: "March 2026", readTime: "8 min" },
+            { title: "Why Most Beginners Quit Coding (and How to Avoid It)", excerpt: "Common mistakes and proven ways to build sustainable habits.", date: "February 2026", readTime: "12 min" },
+            { title: "Building Your First Automation Script in Python", excerpt: "Step-by-step guide to automating daily tasks.", date: "January 2026", readTime: "10 min" }
+        ];
+
+        function renderBlogPosts() {
+            const container = document.getElementById('blogGrid');
+            container.innerHTML = '';
+            blogPosts.forEach(post => {
+                const card = document.createElement('div');
+                card.className = `neo-card bg-white p-8 rounded-3xl`;
+                card.innerHTML = `
+                    <div class="h-48 bg-gray-200 border-4 border-black rounded-2xl mb-6 flex items-center justify-center">
+                        <span class="text-5xl opacity-30">📝</span>
+                    </div>
+                    <div class="text-xs uppercase tracking-widest text-[#9B0F06]">${post.date} • ${post.readTime}</div>
+                    <h3 class="font-bold text-2xl mt-4 leading-tight">${post.title}</h3>
+                    <p class="text-gray-600 mt-4">${post.excerpt}</p>
+                    <a href="#" class="neo-button inline-block mt-8 px-8 py-3 text-sm font-semibold">Read Article →</a>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function gumroadCheckout() {
+            window.open('https://gumroad.com/l/your-ebook-link', '_blank');
+        }
+
+        function goToHome() { window.location.href = 'index.html'; }
+        function showFacebookModal() {
+            document.getElementById('facebookModal').classList.remove('hidden');
+            document.getElementById('facebookModal').classList.add('flex');
+        }
+        function closeFacebookModal() {
+            document.getElementById('facebookModal').classList.add('hidden');
+            document.getElementById('facebookModal').classList.remove('flex');
+        }
+
+        window.onload = () => {
+            renderBlogPosts();
+            console.log('%cCreative Mindset Blog — Fully Optimized ✅', 'color:#9B0F06; font-weight:bold');
+        };
+    </script>
+</body>
+</html>

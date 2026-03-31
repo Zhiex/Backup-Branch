@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta -->
+    <meta name="description" content="E-books and practical programming guides by Dalat Monton. Learn coding, automation, and security with real projects.">
+    <meta name="keywords" content="programming ebook, beginner coding book, python guide, secure development, Dalat Monton">
+    <meta name="author" content="Dalat Monton">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="E-Books | Creative Mindset by Dalat Monton">
+    <meta property="og:description" content="Practical programming guides and e-books for beginners.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourdomain.com/books.html">
+    <meta property="og:image" content="https://yourdomain.com/profile.png">
+
+    <title>E-Books | Creative Mindset by Dalat Monton</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://gumroad.com/js/gumroad.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+        body { font-family: 'Inter', system-ui, sans-serif; }
+        h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
+
+        .neo-card {
+            border: 6px solid #000;
+            box-shadow: 12px 12px 0 #000;
+            transition: all 0.25s ease;
+        }
+        .neo-card:hover {
+            transform: translate(-6px, -6px);
+            box-shadow: 16px 16px 0 #000;
+        }
+
+        .neo-button {
+            border: 5px solid #000;
+            box-shadow: 8px 8px 0 #000;
+            transition: all 0.2s;
+        }
+        .neo-button:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 12px 12px 0 #000;
+        }
+    </style>
+</head>
+<body class="bg-[#FFF4EA] text-gray-900">
+
+    <!-- NAVIGATION -->
+    <header>
+        <nav class="sticky top-0 z-50 bg-white border-b-4 border-black shadow-[0_8px_0_#000]">
+            <div class="max-w-7xl mx-auto px-5 py-4 flex items-center justify-between">
+                <div onclick="goToHome()" class="flex items-center gap-3 cursor-pointer">
+                    <img src="CM.png" alt="Creative Mindset Logo" class="h-9 md:h-11 w-auto">
+                    <div>
+                        <span class="text-xl md:text-2xl font-bold tracking-tighter text-[#281C59]">Creative Mindset</span>
+                        <p class="text-[10px] md:text-xs text-gray-500 -mt-1">by Dalat Monton</p>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex items-center gap-8 text-[#281C59] font-medium">
+                    <a href="index.html" class="hover:text-[#9B0F06]">Home</a>
+                    <a href="blog.html" class="hover:text-[#9B0F06]">Articles</a>
+                    <a href="books.html" class="hover:text-[#9B0F06]">Books</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button onclick="showFacebookModal()" class="text-2xl md:text-3xl text-[#281C59] hover:text-[#1877F2]">
+                        <i class="fab fa-facebook"></i>
+                    </button>
+                    <a href="mailto:sectionclass3@gmail.com" class="text-2xl md:text-3xl text-[#281C59] hover:text-[#9B0F06]">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-5 py-16 md:py-20">
+        <div class="text-center mb-16">
+            <span class="uppercase text-xs tracking-[3px] font-mono text-[#9B0F06]">Store</span>
+            <h1 class="text-5xl md:text-6xl font-bold text-[#281C59] mt-3 tracking-tighter">E-Books & Guides</h1>
+            <p class="text-xl text-gray-600 mt-4">Practical knowledge. Instant delivery. Real results.</p>
+        </div>
+
+        <!-- Premium Product Card -->
+        <div class="neo-card bg-white max-w-2xl mx-auto rounded-3xl overflow-hidden">
+            <div class="p-8 md:p-12">
+                <div class="flex flex-col md:flex-row gap-10 items-center">
+                    <div class="flex-shrink-0">
+                        <img src="profile.png" alt="E-Book Cover: From Zero to Secure Developer by Dalat Monton" 
+                             class="w-64 border-6 border-black rounded-3xl shadow-[12px_12px_0_#000]">
+                    </div>
+
+                    <div class="flex-1">
+                        <div class="uppercase text-xs font-bold tracking-widest text-[#9B0F06]">NEW RELEASE 2026</div>
+                        <h2 class="text-4xl font-bold text-[#281C59] leading-tight mt-4">
+                            From Zero to Secure Developer
+                        </h2>
+                        <p class="mt-6 text-gray-600 leading-relaxed">
+                            A complete 30-day blueprint to go from complete beginner to confident programmer. 
+                            Includes fundamentals, automation, security, and real projects.
+                        </p>
+
+                        <div class="mt-8 flex items-baseline gap-3">
+                            <span class="text-5xl font-bold text-[#9B0F06]">₱499</span>
+                            <span class="text-gray-400 line-through text-2xl">₱799</span>
+                        </div>
+
+                        <ul class="mt-8 space-y-3 text-sm">
+                            <li class="flex items-center gap-3"><span class="text-green-600 text-lg">✔</span> Instant PDF + EPUB download</li>
+                            <li class="flex items-center gap-3"><span class="text-green-600 text-lg">✔</span> Lifetime updates</li>
+                            <li class="flex items-center gap-3"><span class="text-green-600 text-lg">✔</span> 30-day money-back guarantee</li>
+                        </ul>
+
+                        <button onclick="gumroadCheckout()" 
+                                class="neo-button w-full mt-10 bg-[#9B0F06] text-white py-6 rounded-2xl font-bold text-xl">
+                            BUY NOW ON GUMROAD
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#281C59] text-white/80 py-16 border-t-8 border-black">
+        <div class="max-w-7xl mx-auto px-5 text-center">
+            <p>© 2026 Creative Mindset by Dalat Monton • Learn • Create • Secure</p>
+        </div>
+    </footer>
+
+    <script>
+        function goToHome() { window.location.href = 'index.html'; }
+        function showFacebookModal() {
+            document.getElementById('facebookModal').classList.remove('hidden');
+            document.getElementById('facebookModal').classList.add('flex');
+        }
+        function closeFacebookModal() {
+            document.getElementById('facebookModal').classList.add('hidden');
+            document.getElementById('facebookModal').classList.remove('flex');
+        }
+
+        function gumroadCheckout() {
+            window.open('https://gumroad.com/l/your-ebook-link', '_blank');
+        }
+
+        window.onload = () => {
+            console.log('%cCreative Mindset Books — Fully Optimized ✅', 'color:#9B0F06; font-weight:bold');
+        };
+    </script>
+</body>
+</html>

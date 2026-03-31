@@ -1,51 +1,54 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* style.css - Neo-Brutalism for Creative Mindset */
 
-/* Font fallbacks & custom styles */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+    --primary: #281C59;
+    --accent: #9B0F06;
+}
+
 body {
     font-family: 'Inter', system-ui, sans-serif;
 }
 
-h1, h2, h3 {
+h1, h2, h3, h4 {
     font-family: 'Space Grotesk', sans-serif;
 }
 
-/* Scroll fade-in animations */
-.fade-in {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+/* Neo-Brutalism Core */
+.neo-card {
+    border: 5px solid #000000;
+    box-shadow: 10px 10px 0 #000000;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.fade-in.visible {
-    opacity: 1;
-    transform: translateY(0);
+.neo-card:hover {
+    transform: translate(-6px, -6px);
+    box-shadow: 14px 14px 0 #000000;
 }
 
-/* Extra polish for hero visuals */
-.stick-girl {
-    animation: float 3s ease-in-out infinite;
+.neo-button {
+    border: 4px solid #000000;
+    box-shadow: 6px 6px 0 #000000;
+    transition: all 0.15s ease;
 }
 
-@keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-15px); }
+.neo-button:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 10px 10px 0 #000000;
 }
-        .coming-soon-badge {
-            animation: pulse-slow 2s ease-in-out infinite;
-        }
 
-        @keyframes pulse-slow {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.7; }
-        }
+.hero-bg {
+    background: linear-gradient(135deg, #281C59 0%, #1f1642 100%);
+}
 
-        .premium-card {
-            position: relative;
-            transition: all 0.3s ease;
-        }
-        .premium-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 25px -5px rgb(155 15 6 / 0.1);
-        }
+/* Product Card Enhancement (for books.html) */
+.premium-product {
+    border: 6px solid #000;
+    box-shadow: 12px 12px 0 #000;
+}
+
+.premium-product:hover {
+    transform: scale(1.02);
+    box-shadow: 16px 16px 0 #000;
+}
